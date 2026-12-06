@@ -1,0 +1,385 @@
+/* ==========================================================================
+   البخت — الرسم (SVG)
+   كل الرسم متعوّد هنا: رموز السلوت ومباني الحارة.
+   ========================================================================== */
+
+var ART = {};
+
+/* ---------------------------- رموز السلوت ---------------------------- */
+ART.symbols = {
+
+  coin: `<svg viewBox="0 0 64 64" aria-hidden="true">
+    <defs>
+      <radialGradient id="syCo" cx=".35" cy=".28" r=".85">
+        <stop offset="0" stop-color="#fff6d0"/><stop offset=".45" stop-color="#f7c74e"/>
+        <stop offset="1" stop-color="#a8681b"/>
+      </radialGradient>
+    </defs>
+    <circle cx="32" cy="32" r="27" fill="url(#syCo)" stroke="#7a4a12" stroke-width="2.5"/>
+    <circle cx="32" cy="32" r="20.5" fill="none" stroke="#8a5716" stroke-width="2" opacity=".5"/>
+    <path d="M32 15.5l4.5 9.2 10.1 1.5-7.3 7.1 1.7 10.1L32 38.7l-9 4.7 1.7-10.1-7.3-7.1 10.1-1.5z" fill="#8a5716" opacity=".55"/>
+    <ellipse cx="23.5" cy="20.5" rx="8" ry="4.6" fill="#fff" opacity=".4" transform="rotate(-28 23.5 20.5)"/>
+  </svg>`,
+
+  tea: `<svg viewBox="0 0 64 64" aria-hidden="true">
+    <defs><linearGradient id="syTe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d98a35"/><stop offset="1" stop-color="#8c4a11"/>
+    </linearGradient></defs>
+    <ellipse cx="32" cy="57" rx="15" ry="3.6" fill="#000" opacity=".25"/>
+    <path d="M21 13h22l-2.6 34.5a5 5 0 0 1-5 4.5h-6.8a5 5 0 0 1-5-4.5z" fill="#cfeeff" opacity=".45"/>
+    <path d="M23.2 26h17.6l-2.1 21.4a4 4 0 0 1-4 3.6h-5.4a4 4 0 0 1-4-3.6z" fill="url(#syTe)"/>
+    <ellipse cx="32" cy="26" rx="8.8" ry="2.6" fill="#e0a34f"/>
+    <ellipse cx="32" cy="14" rx="11" ry="3" fill="#eaf7ff" opacity=".75"/>
+    <path d="M20.5 13.5h23" stroke="#fff" stroke-width="2" opacity=".8"/>
+    <rect x="17" y="51" width="30" height="6.5" rx="3.2" fill="#f6e7cb"/>
+    <rect x="17" y="51" width="30" height="6.5" rx="3.2" fill="none" stroke="#cbb187" stroke-width="1.2"/>
+    <path d="M28 9c0-3 3.4-3.4 3.4-6M35 9c0-3 3.4-3.4 3.4-6" stroke="#fff" stroke-width="1.8" opacity=".5" fill="none" stroke-linecap="round"/>
+  </svg>`,
+
+  pyramids: `<svg viewBox="0 0 64 64" aria-hidden="true">
+    <defs>
+      <linearGradient id="syPyA" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f6dfae"/><stop offset=".55" stop-color="#dcb46e"/><stop offset="1" stop-color="#a97c3c"/>
+      </linearGradient>
+      <linearGradient id="syPyB" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#c79a52"/><stop offset="1" stop-color="#8d5f28"/>
+      </linearGradient>
+    </defs>
+    <circle cx="45" cy="17" r="8" fill="#f7c74e" opacity=".9"/>
+    <ellipse cx="32" cy="55" rx="27" ry="5" fill="#000" opacity=".22"/>
+    <path d="M8 54l13-26 13 26z" fill="url(#syPyB)"/>
+    <path d="M8 54l13-26 2 4-11 22z" fill="#e6c68a" opacity=".55"/>
+    <path d="M24 54l17-34 17 34z" fill="url(#syPyA)"/>
+    <path d="M41 20l17 34H44z" fill="url(#syPyB)" opacity=".85"/>
+    <path d="M50 54l7-14 7 14z" fill="url(#syPyB)" opacity=".9"/>
+  </svg>`,
+
+  cat: `<svg viewBox="0 0 64 64" aria-hidden="true">
+    <ellipse cx="32" cy="57" rx="14" ry="3.4" fill="#000" opacity=".22"/>
+    <path d="M13.5 27 16 11l13 7.6h6L48 11l2.5 16c1.6 12.4-6.6 25-18.5 25S11.9 39.4 13.5 27z" fill="#2c2c36"/>
+    <path d="M17.4 24.4 18.6 14l8.4 5.6z" fill="#3d3d4a"/>
+    <path d="M46.6 24.4 45.4 14l-8.4 5.6z" fill="#3d3d4a"/>
+    <ellipse cx="24" cy="33" rx="4.1" ry="4.9" fill="#f8ca55"/>
+    <ellipse cx="40" cy="33" rx="4.1" ry="4.9" fill="#f8ca55"/>
+    <ellipse cx="24" cy="33.6" rx="1.7" ry="3.8" fill="#171717"/>
+    <ellipse cx="40" cy="33.6" rx="1.7" ry="3.8" fill="#171717"/>
+    <circle cx="25.4" cy="31.6" r="1" fill="#fff" opacity=".85"/>
+    <circle cx="41.4" cy="31.6" r="1" fill="#fff" opacity=".85"/>
+    <path d="M32 40.4l-3.2 2.2h6.4z" fill="#ef9d9d"/>
+    <path d="M32 43.4c-1.6 2.2-5.2 2.2-6.6 0M32 43.4c1.6 2.2 5.2 2.2 6.6 0" stroke="#efe7d6" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <path d="M14.5 37h-7M15 41l-6.6 2.4M49.5 37h7M49 41l6.6 2.4" stroke="#efe7d6" stroke-width="1.3" opacity=".7" stroke-linecap="round"/>
+  </svg>`,
+
+  fish: `<svg viewBox="0 0 64 64" aria-hidden="true">
+    <defs><linearGradient id="syFi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fdbe6"/><stop offset="1" stop-color="#3f8fa6"/>
+    </linearGradient></defs>
+    <path d="M9 33c7-11 22-15 33-8.4L55 17l-3.6 16L55 49l-13-7.6C31 48 16 44 9 33z" fill="url(#syFi)"/>
+    <path d="M9 33c7-11 22-15 33-8.4v16.8C31 48 16 44 9 33z" fill="#bfeaf2" opacity=".45"/>
+    <path d="M20 22c4 5 4 17 0 22M28 20c5 6 5 20 0 26M36 20c5 6 5 20 0 26" stroke="#2f7186" stroke-width="1.6" fill="none" opacity=".55"/>
+    <circle cx="17.5" cy="31" r="3" fill="#fff"/>
+    <circle cx="17.5" cy="31" r="1.5" fill="#153040"/>
+    <path d="M24 26c6-4 12-4 16 0" stroke="#2f7186" stroke-width="1.4" fill="none" opacity=".5"/>
+  </svg>`,
+
+  eye: `<svg viewBox="0 0 64 64" aria-hidden="true">
+    <defs>
+      <radialGradient id="syEy" cx=".38" cy=".32" r=".8">
+        <stop offset="0" stop-color="#7fc4ef"/><stop offset=".6" stop-color="#1f6bb0"/><stop offset="1" stop-color="#123a63"/>
+      </radialGradient>
+    </defs>
+    <circle cx="32" cy="32" r="26" fill="url(#syEy)" stroke="#0d2b4a" stroke-width="2"/>
+    <circle cx="32" cy="32" r="18.5" fill="none" stroke="#bfe6ff" stroke-width="1.6" opacity=".55"/>
+    <circle cx="32" cy="32" r="11" fill="#eaf7ff"/>
+    <circle cx="32" cy="32" r="6.4" fill="#123a63"/>
+    <circle cx="29.6" cy="29.4" r="2.4" fill="#fff" opacity=".95"/>
+    <path d="M14 44c6-3 12-3 18 0M32 44c6-3 12-3 18 0" stroke="#bfe6ff" stroke-width="1.6" opacity=".45" fill="none"/>
+  </svg>`,
+
+  lantern: `<svg viewBox="0 0 64 64" aria-hidden="true">
+    <defs>
+      <radialGradient id="syLa" cx=".5" cy=".55" r=".6">
+        <stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#f3a52b"/>
+      </radialGradient>
+    </defs>
+    <circle cx="32" cy="34" r="22" fill="#ffcf6a" opacity=".18"/>
+    <path d="M32 3v7" stroke="#c9962f" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M25 10h14l-2 5H27z" fill="#d9a53a"/>
+    <path d="M20 15h24l-3 6H23z" fill="#b8862c"/>
+    <rect x="22" y="21" width="20" height="24" rx="3" fill="url(#syLa)" stroke="#b8862c" stroke-width="2"/>
+    <path d="M32 21v24M22 33h20" stroke="#b8862c" stroke-width="1.6" opacity=".8"/>
+    <path d="M18 21h28" stroke="#d9a53a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M23 45h18l-2 5H25z" fill="#b8862c"/>
+    <path d="M28 50h8v4a4 4 0 0 1-8 0z" fill="#d9a53a"/>
+    <path d="M32 33c3.4 3.4 3.4 7.6 0 9.6-3.4-2-3.4-6.2 0-9.6z" fill="#fff8dd"/>
+  </svg>`,
+
+  crescent: `<svg viewBox="0 0 64 64" aria-hidden="true">
+    <defs>
+      <linearGradient id="syCr" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff8dd"/><stop offset=".5" stop-color="#f9d15f"/><stop offset="1" stop-color="#c58a1f"/>
+      </linearGradient>
+      <mask id="syCrM">
+        <rect width="64" height="64" fill="#000"/>
+        <circle cx="30" cy="34" r="21" fill="#fff"/>
+        <circle cx="40.5" cy="28.5" r="17.5" fill="#000"/>
+      </mask>
+    </defs>
+    <circle cx="32" cy="34" r="26" fill="#f7c74e" opacity=".1"/>
+    <rect width="64" height="64" fill="url(#syCr)" mask="url(#syCrM)"/>
+    <path d="M49 16l1.9 4.7 4.7 1.9-4.7 1.9-1.9 4.7-1.9-4.7-4.7-1.9 4.7-1.9z" fill="#fff3c2"/>
+    <circle cx="53" cy="37" r="1.8" fill="#fff3c2" opacity=".9"/>
+  </svg>`
+};
+
+/* ---------------------------- مباني الحارة ---------------------------- */
+/* كل مبنى في viewBox 0 0 140 150، والأرض عند y=148. */
+
+ART.buildings = {
+
+  koshk: `<svg viewBox="0 0 140 150" aria-hidden="true">
+    <ellipse cx="70" cy="146" rx="47" ry="7" fill="#000" opacity=".3"/>
+    <rect x="30" y="60" width="80" height="86" rx="4" fill="#dda862"/>
+    <rect x="30" y="60" width="26" height="86" rx="4" fill="#c68f4c" opacity=".55"/>
+    <rect x="26" y="44" width="88" height="22" rx="6" fill="#1f6f68" stroke="#0d4a45" stroke-width="2.5"/>
+    <rect x="32" y="50" width="76" height="4" rx="2" fill="#f4d488" opacity=".65"/>
+    <path d="M22 64h96l-7 16H29z" fill="#dd4a3c"/>
+    <path d="M34 64h12l-4 16H30zM58 64h12l-3 16H55zM82 64h12l-2 16H80zM106 64h10l-1 16h-11z" fill="#f7ecd8"/>
+    <circle cx="70" cy="86" r="14" fill="#ffb347" opacity=".25"/>
+    <circle cx="70" cy="86" r="3.4" fill="#ffe9a8"/>
+    <rect x="40" y="88" width="44" height="30" rx="3" fill="#241608"/>
+    <rect x="40" y="88" width="44" height="30" rx="3" fill="none" stroke="#8a5f2c" stroke-width="2"/>
+    <rect x="44" y="94" width="36" height="4" rx="2" fill="#5d3a17"/>
+    <rect x="46" y="100" width="7" height="12" rx="1.5" fill="#e8563f"/>
+    <rect x="56" y="100" width="7" height="12" rx="1.5" fill="#f0b429"/>
+    <rect x="66" y="100" width="7" height="12" rx="1.5" fill="#3fa796"/>
+    <rect x="94" y="94" width="16" height="36" rx="3" fill="#cfe3e8" stroke="#7f9aa2" stroke-width="2"/>
+    <rect x="94" y="94" width="16" height="8" rx="2" fill="#e0483c"/>
+    <path d="M70 120v26" stroke="#a06f33" stroke-width="3"/>
+    <circle cx="49" cy="126" r="3.4" fill="#f4d488"/>
+  </svg>`,
+
+  house: `<svg viewBox="0 0 140 150" aria-hidden="true">
+    <ellipse cx="70" cy="146" rx="44" ry="7" fill="#000" opacity=".3"/>
+    <rect x="32" y="36" width="76" height="110" rx="3" fill="#e2b985"/>
+    <rect x="32" y="36" width="24" height="110" fill="#cb9f68" opacity=".5"/>
+    <rect x="30" y="30" width="80" height="10" rx="3" fill="#b98a55"/>
+    <path d="M26 30h88l-4-8H30z" fill="#a5784a"/>
+    <ellipse cx="54" cy="60" rx="18" ry="20" fill="#ffb347" opacity=".22"/>
+    <ellipse cx="86" cy="60" rx="18" ry="20" fill="#ffb347" opacity=".2"/>
+    <rect x="44" y="48" width="20" height="24" rx="2" fill="#ffcf7a" stroke="#7a4a12" stroke-width="1.8"/>
+    <rect x="76" y="48" width="20" height="24" rx="2" fill="#ffd88a" stroke="#7a4a12" stroke-width="1.8"/>
+    <path d="M54 48v24M44 60h20M86 48v24M76 60h20" stroke="#8a5a2f" stroke-width="1.6"/>
+    <rect x="40" y="80" width="60" height="18" rx="3" fill="#6b4223"/>
+    <rect x="40" y="80" width="60" height="4" rx="2" fill="#8d5c33"/>
+    <rect x="44" y="84" width="52" height="14" fill="#8c5f36"/>
+    <path d="M46 84v14M54 84v14M62 84v14M70 84v14M78 84v14M86 84v14M94 84v14" stroke="#5c3a1e" stroke-width="1.4"/>
+    <rect x="40" y="96" width="60" height="6" rx="3" fill="#a5784a"/>
+    <rect x="56" y="108" width="28" height="38" rx="3" fill="#7d4a24"/>
+    <rect x="56" y="108" width="28" height="38" rx="3" fill="none" stroke="#5b3316" stroke-width="2"/>
+    <path d="M70 108v38" stroke="#5b3316" stroke-width="1.6"/>
+    <circle cx="65" cy="127" r="2" fill="#f4d488"/>
+    <circle cx="75" cy="127" r="2" fill="#f4d488"/>
+    <path d="M52 30V18h6v12z" fill="#8d5c33"/>
+    <rect x="88" y="112" width="10" height="10" rx="2" fill="#3fa796" opacity=".8"/>
+    <path d="M93 112v-8c0-4 6-4 6 0" stroke="#2e7d6f" stroke-width="2.4" fill="none"/>
+  </svg>`,
+
+  bakery: `<svg viewBox="0 0 140 150" aria-hidden="true">
+    <ellipse cx="70" cy="146" rx="46" ry="7" fill="#000" opacity=".3"/>
+    <rect x="26" y="58" width="88" height="88" rx="4" fill="#d9b184"/>
+    <rect x="26" y="58" width="28" height="88" fill="#c3986a" opacity=".5"/>
+    <path d="M26 58h88l-6-10H32z" fill="#a5784a"/>
+    <path d="M52 96a26 22 0 0 1 52 0z" fill="#b0553c"/>
+    <path d="M52 96a26 22 0 0 1 52 0z" fill="none" stroke="#8c3f2c" stroke-width="2.4"/>
+    <path d="M60 84c6-8 20-8 26 0" stroke="#d1785c" stroke-width="2.2" fill="none" opacity=".7"/>
+    <rect x="58" y="96" width="40" height="50" fill="#241407"/>
+    <path d="M58 116h40" stroke="#f3a52b" stroke-width="5"/>
+    <path d="M58 126h40" stroke="#e8642b" stroke-width="4" opacity=".8"/>
+    <circle cx="78" cy="106" r="3" fill="#f3a52b" opacity=".8"/>
+    <rect x="96" y="30" width="12" height="30" rx="2" fill="#b58a5c"/>
+    <rect x="94" y="26" width="16" height="6" rx="2" fill="#96703f"/>
+    <circle cx="102" cy="22" r="5" fill="#efe6d6" opacity=".5"/>
+    <circle cx="108" cy="14" r="4" fill="#efe6d6" opacity=".35"/>
+    <circle cx="100" cy="10" r="3" fill="#efe6d6" opacity=".22"/>
+    <ellipse cx="34" cy="132" rx="9" ry="12" fill="#c9a06a"/>
+    <ellipse cx="34" cy="132" rx="9" ry="12" fill="none" stroke="#a07a45" stroke-width="2"/>
+    <path d="M28 128h12M28 136h12" stroke="#a07a45" stroke-width="1.6"/>
+    <path d="M112 128c8-2 14 2 12 10h-14z" fill="#f0cf95"/>
+    <path d="M110 132h12" stroke="#c9a06a" stroke-width="1.6"/>
+  </svg>`,
+
+  mosque: `<svg viewBox="0 0 140 150" aria-hidden="true">
+    <ellipse cx="70" cy="146" rx="48" ry="7" fill="#000" opacity=".3"/>
+    <rect x="26" y="78" width="88" height="68" rx="3" fill="#e8d5b0"/>
+    <rect x="26" y="78" width="88" height="68" rx="3" fill="none" stroke="#c3a97c" stroke-width="2"/>
+    <path d="M44 78a26 20 0 0 1 52 0z" fill="#2f8f7f"/>
+    <path d="M44 78a26 20 0 0 1 52 0z" fill="none" stroke="#1d6b5e" stroke-width="2.4"/>
+    <path d="M70 50c2.6 3.4 2.6 6.6 0 8.6-2.6-2-2.6-5.2 0-8.6z" fill="#f4d488"/>
+    <path d="M52 98a18 16 0 0 1 36 0v48H52z" fill="#1f6f68"/>
+    <path d="M52 98a18 16 0 0 1 36 0v48H52z" fill="none" stroke="#12463f" stroke-width="2.2"/>
+    <ellipse cx="70" cy="136" rx="20" ry="18" fill="#ffb347" opacity=".22"/>
+    <path d="M58 122h24v24H58z" fill="#ffcf7a" opacity=".85"/>
+    <rect x="98" y="44" width="16" height="102" rx="2" fill="#e0c99c"/>
+    <rect x="98" y="44" width="16" height="102" rx="2" fill="none" stroke="#c3a97c" stroke-width="2"/>
+    <path d="M96 44h20l-3-10h-14z" fill="#2f8f7f"/>
+    <path d="M106 34v-8" stroke="#c9962f" stroke-width="2.4"/>
+    <path d="M109 22a5 5 0 1 0 0 8 4 4 0 1 1 0-8z" fill="#f4d488"/>
+    <rect x="104" y="64" width="4" height="10" rx="2" fill="#12463f" opacity=".7"/>
+    <rect x="104" y="92" width="4" height="10" rx="2" fill="#12463f" opacity=".7"/>
+    <path d="M34 78h8v68h-8z" fill="#dcc79c"/>
+    <rect x="30" y="88" width="12" height="10" rx="2" fill="#2f8f7f" opacity=".8"/>
+  </svg>`,
+
+  cafe: `<svg viewBox="0 0 140 150" aria-hidden="true">
+    <ellipse cx="70" cy="146" rx="48" ry="7" fill="#000" opacity=".3"/>
+    <rect x="24" y="54" width="92" height="92" rx="4" fill="#d7b07f"/>
+    <rect x="24" y="54" width="30" height="92" fill="#bf9563" opacity=".5"/>
+    <rect x="22" y="46" width="96" height="10" rx="3" fill="#8d5c33"/>
+    <path d="M18 70h104l-8 18H26z" fill="#3fa796"/>
+    <path d="M30 70h14l-4 18H26zM58 70h14l-3 18H55zM86 70h14l-2 18H84zM110 70h10l-1 18h-9z" fill="#eaf3ef"/>
+    <rect x="36" y="94" width="30" height="24" rx="3" fill="#241608" stroke="#8a5f2c" stroke-width="2"/>
+    <rect x="40" y="100" width="22" height="12" rx="2" fill="#2f6b7a" opacity=".85"/>
+    <rect x="76" y="94" width="30" height="20" rx="2" fill="#8d5c33"/>
+    <path d="M76 100h30M76 106h30" stroke="#6b4223" stroke-width="1.6"/>
+    <path d="M84 114v22M98 114v22" stroke="#5b3316" stroke-width="3"/>
+    <ellipse cx="44" cy="134" rx="12" ry="5" fill="#8d5c33"/>
+    <path d="M34 134l-2 8M54 134l2 8" stroke="#5b3316" stroke-width="2.4"/>
+    <circle cx="44" cy="128" r="4.5" fill="#3fa796" opacity=".9"/>
+    <path d="M52 126c6-6 12-6 16 0" stroke="#c9a06a" stroke-width="2" fill="none"/>
+    <circle cx="70" cy="124" r="3" fill="#e8642b" opacity=".85"/>
+    <path d="M96 132h14v12H96z" fill="#6b4223"/>
+    <path d="M103 132v-8" stroke="#3fa796" stroke-width="2.4"/>
+    <circle cx="103" cy="120" r="4" fill="#f4d488" opacity=".9"/>
+  </svg>`,
+
+  tower: `<svg viewBox="0 0 140 150" aria-hidden="true">
+    <ellipse cx="70" cy="146" rx="40" ry="6.5" fill="#000" opacity=".3"/>
+    <path d="M42 146l8-86h40l8 86z" fill="#d9b184"/>
+    <path d="M42 146l8-86h14l-4 86z" fill="#c3986a" opacity=".55"/>
+    <path d="M50 60h40l-4-14H54z" fill="#a5784a"/>
+    <path d="M46 46h48l-6-10H52z" fill="#8d5c33"/>
+    <rect x="52" y="24" width="36" height="12" rx="3" fill="#b98a55"/>
+    <path d="M56 24v-8h28v8z" fill="#6b4223"/>
+    <path d="M60 8h20l-4 8H64z" fill="#8d5c33"/>
+    <g fill="#2f1d0e" opacity=".85">
+      <rect x="56" y="72" width="10" height="8" rx="2"/><rect x="74" y="72" width="10" height="8" rx="2"/>
+      <rect x="58" y="90" width="10" height="8" rx="2"/><rect x="76" y="90" width="10" height="8" rx="2"/>
+      <rect x="60" y="108" width="10" height="8" rx="2"/><rect x="78" y="108" width="10" height="8" rx="2"/>
+      <rect x="62" y="126" width="10" height="8" rx="2"/><rect x="80" y="126" width="10" height="8" rx="2"/>
+    </g>
+    <circle cx="61" cy="76" r="9" fill="#ffb347" opacity=".3"/>
+    <path d="M46 60h48" stroke="#8d5c33" stroke-width="3"/>
+    <g fill="#e9e3d5">
+      <ellipse cx="36" cy="34" rx="4.6" ry="3.4"/><circle cx="39.4" cy="31.4" r="2.4"/>
+      <ellipse cx="104" cy="48" rx="4.2" ry="3.1"/><circle cx="107" cy="45.6" r="2.2"/>
+    </g>
+    <g fill="#b9c0c9">
+      <ellipse cx="102" cy="30" rx="4" ry="3"/><circle cx="105" cy="27.8" r="2.1"/>
+      <ellipse cx="30" cy="58" rx="3.6" ry="2.7"/><circle cx="33" cy="56" r="1.9"/>
+    </g>
+    <path d="M40 36l-8-2M104 50l8-2" stroke="#8d5c33" stroke-width="1.6" opacity=".5"/>
+  </svg>`
+};
+
+/* ------------------------- زينة الشارع (طبقة قدام) ------------------------- */
+
+ART.details = {
+
+  lampPost: `<svg viewBox="0 0 44 260" aria-hidden="true">
+    <defs>
+      <radialGradient id="lpG" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/>
+        <stop offset=".55" stop-color="#ffab3d" stop-opacity=".35"/>
+        <stop offset="1" stop-color="#ff8f2b" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="30" cy="46" r="34" fill="url(#lpG)" opacity=".8"/>
+    <path d="M14 258V64" stroke="#0b0910" stroke-width="6" stroke-linecap="round"/>
+    <path d="M14 66c0-12 8-16 16-16" stroke="#0b0910" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M22 34h16l-2 6H24z" fill="#0b0910"/>
+    <rect x="24" y="39" width="12" height="14" rx="2" fill="#ffcf7a"/>
+    <rect x="24" y="39" width="12" height="14" rx="2" fill="none" stroke="#0b0910" stroke-width="1.6"/>
+    <path d="M22 53h16l-2 4H24z" fill="#0b0910"/>
+    <ellipse cx="14" cy="258" rx="9" ry="4" fill="#0b0910"/>
+  </svg>`,
+
+  laundry: `<svg viewBox="0 0 240 64" aria-hidden="true">
+    <path d="M0 10C62 26 178 26 240 10" stroke="#241b24" stroke-width="1.6" fill="none"/>
+    <path d="M44 17l15-2 4 19-5 4-5-2-5 4-6-4z" fill="#d7c3b0" opacity=".82"/>
+    <path d="M92 19h26v28h-26z" fill="#cbb8a4" opacity=".7"/>
+    <path d="M92 19h26v3H92z" fill="#e2d3c2" opacity=".6"/>
+    <path d="M142 20h15v22h-15z" fill="#b98f7a" opacity=".78"/>
+    <path d="M176 20h22l-2 21-6 2-6-2z" fill="#c7d2cc" opacity=".68"/>
+    <path d="M60 15v6M104 17v4M149 18v4M186 18v4" stroke="#241b24" stroke-width="1.2"/>
+  </svg>`,
+
+  cart: `<svg viewBox="0 0 150 108" aria-hidden="true">
+    <defs>
+      <radialGradient id="ctG" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#ffd98a" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#ffab3d" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="96" cy="34" r="30" fill="url(#ctG)" opacity=".7"/>
+    <ellipse cx="74" cy="102" rx="54" ry="6" fill="#000" opacity=".5"/>
+    <rect x="22" y="58" width="106" height="30" rx="3" fill="#5d3a20"/>
+    <rect x="22" y="58" width="106" height="6" rx="3" fill="#7a4d29"/>
+    <path d="M30 88v12M120 88v12" stroke="#2a1a10" stroke-width="3"/>
+    <circle cx="42" cy="96" r="9" fill="#1b120b" stroke="#0b0910" stroke-width="2.5"/>
+    <circle cx="106" cy="96" r="9" fill="#1b120b" stroke="#0b0910" stroke-width="2.5"/>
+    <path d="M18 58l12-20h92l12 20z" fill="#a8332c"/>
+    <path d="M30 38h92l-4 8H34z" fill="#e8c37a" opacity=".85"/>
+    <path d="M46 38l-6 20M74 38l-2 20M102 38l4 20" stroke="#e8c37a" stroke-width="2" opacity=".35"/>
+    <path d="M74 38v-8" stroke="#2a1a10" stroke-width="1.6"/>
+    <circle cx="74" cy="28" r="4" fill="#ffcf7a"/>
+    <circle cx="74" cy="28" r="9" fill="url(#ctG)" opacity=".9"/>
+    <ellipse cx="60" cy="64" rx="12" ry="5" fill="#8a5a2f" opacity=".8"/>
+    <path d="M100 58v-6h12v6z" fill="#3f6f66"/>
+  </svg>`,
+
+  cat: `<svg viewBox="0 0 44 40" aria-hidden="true">
+    <ellipse cx="22" cy="37" rx="15" ry="3" fill="#000" opacity=".45"/>
+    <path d="M22 37c-7 0-10-3-10-8 0-6 5-8 5-13l-2-6 6 4h2l6-4-2 6c0 5 5 7 5 13 0 5-3 8-10 8z" fill="#0d0a10"/>
+    <path d="M6 34c7-4 25-4 32 0" stroke="#0d0a10" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="18" cy="18" r="1.7" fill="#ffd98a"/>
+    <circle cx="26" cy="18" r="1.7" fill="#ffd98a"/>
+  </svg>`,
+  crates: `<svg viewBox="0 0 74 62" aria-hidden="true">
+    <ellipse cx="37" cy="58" rx="31" ry="4" fill="#000" opacity=".5"/>
+    <rect x="6" y="32" width="32" height="25" rx="2" fill="#7a4d29"/>
+    <rect x="6" y="32" width="32" height="4" rx="2" fill="#96602f"/>
+    <path d="M6 44h32" stroke="#5b3418" stroke-width="1.6"/>
+    <rect x="40" y="36" width="26" height="21" rx="2" fill="#8a5a2f"/>
+    <rect x="40" y="36" width="26" height="4" rx="2" fill="#a5713c"/>
+    <rect x="26" y="10" width="30" height="22" rx="2" fill="#6d4325"/>
+    <rect x="26" y="10" width="30" height="4" rx="2" fill="#8a5a2f"/>
+    <path d="M26 22h30" stroke="#4d2c13" stroke-width="1.6"/>
+  </svg>`,
+
+  bulb: `<svg viewBox="0 0 60 64" aria-hidden="true">
+    <defs>
+      <radialGradient id="blG" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/>
+        <stop offset=".5" stop-color="#ffb347" stop-opacity=".4"/>
+        <stop offset="1" stop-color="#ff9a2b" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <path d="M0 3h60" stroke="#1a1420" stroke-width="1.3"/>
+    <path d="M30 3v12" stroke="#1a1420" stroke-width="1.3"/>
+    <circle cx="30" cy="30" r="24" fill="url(#blG)"/>
+    <path d="M26 13h8l1 4h-10z" fill="#241b24"/>
+    <circle cx="30" cy="23" r="4.6" fill="#ffe9a8"/>
+    <circle cx="30" cy="23" r="2.2" fill="#fff6d8"/>
+  </svg>`
+};
+
+/* وين النور مولّع في كل مبنى (نسبة من مساحة الرسم) */
+ART.windows = {
+  koshk:  [[44, 68], [73, 72]],
+  house:  [[31, 40], [61, 40]],
+  bakery: [[55, 72], [72, 58]],
+  mosque: [[50, 82], [76, 44]],
+  cafe:   [[36, 66], [66, 64]],
+  tower:  [[45, 54], [62, 68]]
+};
