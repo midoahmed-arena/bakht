@@ -617,6 +617,9 @@
     // لو الحارة خلصت قبل كده
     var all = CFG.village.buildings.every(function (b) { return state.buildings[b.id] >= b.costs.length; });
     if (all) el.villageCount.textContent = '6 / 6';
+
+    // أول ما اللعبة تبقى جاهزة، شيل شاشة التحميل
+    document.body.classList.add('ready');
   }
 
   /* -------------------------- أدوات للتجربة -------------------------- */

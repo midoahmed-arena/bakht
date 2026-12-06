@@ -4,25 +4,25 @@
 
 @font-face {
   font-family: 'Bakht Display';
-  src: url('NotoKufiArabic-Black.ttf') format('truetype');
+  src: url('NotoKufiArabic-Black.woff2') format('woff2');
   font-weight: 400 900;
   font-display: swap;
 }
 @font-face {
   font-family: 'Bakht Text';
-  src: url('NotoSansArabic-Regular.ttf') format('truetype');
+  src: url('NotoSansArabic-Regular.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: 'Bakht Text';
-  src: url('NotoSansArabic-SemiBold.ttf') format('truetype');
+  src: url('NotoSansArabic-SemiBold.woff2') format('woff2');
   font-weight: 600;
   font-display: swap;
 }
 @font-face {
   font-family: 'Bakht Text';
-  src: url('NotoSansArabic-Bold.ttf') format('truetype');
+  src: url('NotoSansArabic-Bold.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;
 }
@@ -797,4 +797,41 @@ body {
   .village { min-height: 244px; }
   .spin-btn { width: 60px; height: 60px; font-size: 18px; }
   .cab-foot { min-height: 72px; }
+}
+
+/* ---------- شاشة التحميل: تمنع إن الشاشة تفضل سودا ---------- */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background:
+    radial-gradient(120% 90% at 50% 32%, #2a1d2b 0%, #171226 52%, #0a0e1a 100%);
+  color: var(--cream);
+  transition: opacity .3s ease, visibility .3s ease;
+}
+body.ready .boot { opacity: 0; visibility: hidden; }
+.boot-glow {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: radial-gradient(circle, #ffe6a8 0%, #f7a83c 42%, rgba(247,168,60,0) 72%);
+  animation: boot-pulse 1.5s ease-in-out infinite;
+}
+.boot-text {
+  font-family: 'Bakht Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 15px;
+  color: var(--gold-hi);
+  letter-spacing: .02em;
+}
+.boot-note {
+  font-family: 'Bakht Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 11px;
+  color: #8e8264;
+}
+@keyframes boot-pulse {
+  0%, 100% { transform: scale(.84); opacity: .7; }
+  50% { transform: scale(1.08); opacity: 1; }
 }
