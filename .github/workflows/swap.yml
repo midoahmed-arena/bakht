@@ -1,0 +1,22 @@
+name: swap-build
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  swap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -f index.html app.css config.js art.js game.js bakht-sky.jpg NotoKufiArabic-Black.ttf NotoSansArabic-Bold.ttf NotoSansArabic-Regular.ttf NotoSansArabic-SemiBold.ttf || true
+          for f in [0-9]*-*; do
+            [ -f "$f" ] || continue
+            git mv "$f" "${f#[0-9]*-}"
+          done
+          git add -A
+          git commit -m "slim build: woff2 fonts, lighter sky, loading screen"
+          git push
