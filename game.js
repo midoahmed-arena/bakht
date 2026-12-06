@@ -6,6 +6,8 @@
 
   var CFG = CONFIG;
   var SAVE_KEY = 'bakht.save.v1';
+  var VILLAGE = activeVillage();
+  var BUILDINGS = villageBuildings(VILLAGE);
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
@@ -29,13 +31,15 @@
   /* ------------------------------ الحالة ------------------------------ */
   function freshState() {
     var b = {};
-    CFG.village.buildings.forEach(function (x) { b[x.id] = 0; });
+    BUILDINGS.forEach(function (x) { b[x.id] = 0; });
     return {
       coins: CFG.wallet.startingCoins,
       spins: CFG.spin.maxSpins,
       nextRefillAt: 0,
       buildings: b,
       selected: null,
+      villageId: VILLAGE.id,
+      villages: {},
       spinsTotal: 0,
       villageDone: false
     };
@@ -47,7 +51,11 @@
       if (!raw) return null;
       var s = JSON.parse(raw);
       if (!s || typeof s.coins !== 'number' || typeof s.buildings !== 'object') return null;
-      CFG.village.buildings.forEach(function (b) {
+      s.villageId = s.villageId || VILLAGE.id;
+      if (!s.villages) s.villages = {};
+      if (!s.villages[s.villageId]) s.villages[s.villageId] = s.buildings;
+      s.buildings = s.villages[s.villageId];
+      BUILDINGS.forEach(function (b) {
         if (typeof s.buildings[b.id] !== 'number') s.buildings[b.id] = 0;
       });
       if (typeof s.spins !== 'number') s.spins = CFG.spin.maxSpins;
@@ -86,7 +94,16 @@
     hint: $('#hint'),
     winSlot: $('#winSlot'),
     fx: $('#fx'),
-    toast: $('#toast')
+    toast: $('#toast'),
+    coinValue2: $('#coinValue2'),
+    spinValue2: $('#spinValue2'),
+    spinTimer2: $('#spinTimer2'),
+    sfCount: $('#sfCount'),
+    spinFab: $('#spinFab'),
+    spinScreen: $('#spinScreen'),
+    ssBack: $('#ssBack'),
+    villageName: $('#villageName'),
+    villageScroll: $('#villageScroll')
   };
 
   var COIN_SVG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f7c74e" stroke="#8a5716" stroke-width="1.6"/><circle cx="12" cy="12" r="6.4" fill="none" stroke="#8a5716" stroke-width="1.1" opacity=".6"/></svg>';
@@ -94,11 +111,16 @@
   /* ------------------------------ الأرقام ------------------------------ */
   var shownCoins = state.coins;
 
+  function setCoinText(v) {
+    el.coinValue.textContent = v;
+    if (el.coinValue2) el.coinValue2.textContent = v;
+  }
+
   function renderCoins(instant) {
     var target = state.coins;
     if (instant || shownCoins === target) {
       shownCoins = target;
-      el.coinValue.textContent = fmt(target);
+      setCoinText(fmt(target));
       return;
     }
     var from = shownCoins, t0 = performance.now(), dur = 620;
@@ -110,13 +132,15 @@
     (function step(now) {
       var p = clamp((now - t0) / dur, 0, 1);
       var e = 1 - Math.pow(1 - p, 3);
-      el.coinValue.textContent = fmt(from + (target - from) * e);
+      setCoinText(fmt(from + (target - from) * e));
       if (p < 1) requestAnimationFrame(step);
     })(t0);
   }
 
   function renderSpins() {
     el.spinValue.textContent = String(state.spins);
+    if (el.spinValue2) el.spinValue2.textContent = String(state.spins);
+    if (el.sfCount) el.sfCount.textContent = String(state.spins);
     el.spinBtn.classList.toggle('locked', state.spins <= 0);
     el.spinChip.animate(
       [{ transform: 'scale(1)' }, { transform: 'scale(1.09)' }, { transform: 'scale(1)' }],
@@ -125,11 +149,16 @@
     tickTimer();
   }
 
+  function setTimerText(v) {
+    el.spinTimer.textContent = v;
+    if (el.spinTimer2) el.spinTimer2.textContent = v;
+  }
+
   function tickTimer() {
-    if (state.spins >= CFG.spin.maxSpins) { el.spinTimer.textContent = ''; return; }
-    if (!state.nextRefillAt) { el.spinTimer.textContent = ''; return; }
+    if (state.spins >= CFG.spin.maxSpins) { setTimerText(''); return; }
+    if (!state.nextRefillAt) { setTimerText(''); return; }
     var left = Math.max(0, Math.ceil((state.nextRefillAt - Date.now()) / 1000));
-    el.spinTimer.textContent = '· ' + left + 'ث';
+    setTimerText('· ' + left + 'ث');
   }
 
   function refillLoop() {
@@ -244,7 +273,7 @@
   ];
 
   function currentBuilding() {
-    var list = CFG.village.buildings;
+    var list = BUILDINGS;
     if (state.selected) {
       var sel = null;
       for (var i = 0; i < list.length; i++) if (list[i].id === state.selected) sel = list[i];
@@ -260,12 +289,15 @@
     var decor = document.getElementById('decor');
     if (!decor) return;
     var items = [
-      { art: 'laundry',  style: 'left:13%;top:15%;width:64%;' },
-      { art: 'bulb',     style: 'left:30%;top:27%;width:15%;' },
-      { art: 'lampPost', style: 'left:-1%;bottom:2%;width:11%;' },
-      { art: 'cart',     style: 'left:60%;bottom:9%;width:40%;' },
-      { art: 'crates',   style: 'left:0.5%;bottom:47%;width:15%;' },
-      { art: 'cat',      style: 'left:10%;bottom:18.5%;width:7%;' }
+      { art: 'laundry',  style: 'right:8%;top:1%;width:52%;' },
+      { art: 'bulb',     style: 'right:26%;top:5%;width:13%;' },
+      { art: 'lampPost', style: 'left:-3%;top:7%;width:10%;' },
+      { art: 'crates',   style: 'left:2%;top:23%;width:13%;' },
+      { art: 'cat',      style: 'right:12%;top:33%;width:7%;' },
+      { art: 'cart',     style: 'left:42%;top:45%;width:34%;' },
+      { art: 'lampPost', style: 'right:-3%;top:56%;width:9%;' },
+      { art: 'crates',   style: 'right:3%;top:68%;width:12%;' },
+      { art: 'cat',      style: 'left:6%;top:79%;width:6%;' }
     ];
     decor.innerHTML = items.map(function (it) {
       return '<span style="' + it.style + '">' + ART.details[it.art] + '</span>';
@@ -274,13 +306,15 @@
 
   function mountPlots() {
     el.plots.innerHTML = '';
-    CFG.village.buildings.forEach(function (b) {
+    plotEls = {};
+    BUILDINGS.forEach(function (b) {
       var node = document.createElement('button');
-      node.className = 'plot';
+      node.className = 'plot side-' + (b.side || 'right') + (b.size === 'far' ? ' far' : '');
       node.type = 'button';
       node.setAttribute('aria-label', b.name);
-      node.innerHTML =
-        '<div class="plot-art">' + ART.buildings[b.id] + '</div>';
+      var stage = state.buildings[b.id] || 0;
+      node.innerHTML = '<div class="plot-art">' + ART.stage(b.art || b.id, stage) + '</div>';
+      node.dataset.stage = String(stage);
       node.addEventListener('click', function () {
         state.selected = b.id;
         save();
@@ -294,33 +328,31 @@
 
   function paintPlots() {
     var cur = currentBuilding();
-    CFG.village.buildings.forEach(function (b) {
+    BUILDINGS.forEach(function (b) {
       var node = plotEls[b.id];
       if (!node) return;
       var stage = state.buildings[b.id];
       var max = b.costs.length;
-      var p = stage / max;
-      node.style.setProperty('--p', p.toFixed(3));
-      var win = ART.windows[b.id] || [];
-      if (win[0]) { node.style.setProperty('--w1x', win[0][0] + '%'); node.style.setProperty('--w1y', win[0][1] + '%'); }
-      if (win[1]) { node.style.setProperty('--w2x', win[1][0] + '%'); node.style.setProperty('--w2y', win[1][1] + '%'); }
+      if (node.dataset.stage !== String(stage)) {
+        var art = node.querySelector('.plot-art');
+        if (art) art.innerHTML = ART.stage(b.art || b.id, stage);
+        node.dataset.stage = String(stage);
+      }
       node.classList.toggle('is-building', stage > 0 && stage < max);
       node.classList.toggle('is-done', stage >= max);
       node.classList.toggle('selected', !!cur && cur.id === b.id);
-
-
     });
 
     var done = 0;
-    CFG.village.buildings.forEach(function (b) { if (state.buildings[b.id] >= b.costs.length) done++; });
-    el.villageCount.textContent = done + ' / ' + CFG.village.buildings.length;
-    el.vprogFill.style.width = (done / CFG.village.buildings.length * 100) + '%';
+    BUILDINGS.forEach(function (b) { if (state.buildings[b.id] >= b.costs.length) done++; });
+    el.villageCount.textContent = done + ' / ' + BUILDINGS.length;
+    el.vprogFill.style.width = (done / BUILDINGS.length * 100) + '%';
   }
 
   function renderBuildBar() {
     var b = currentBuilding();
     if (!b) {
-      el.bbName.textContent = 'حارة الونس كملت';
+      el.bbName.textContent = VILLAGE.name + ' كملت';
       el.bbMeta.textContent = 'القرية الجديدة جاية قريب';
       el.bbCost.textContent = '—';
       el.buildBtn.classList.add('locked');
@@ -548,11 +580,12 @@
       toast(COMPLETE_LINES[b.id] || 'المبنى خلص');
       ringBurst();
       var next = null;
-      for (var i = 0; i < CFG.village.buildings.length; i++) {
-        var x = CFG.village.buildings[i];
+      for (var i = 0; i < BUILDINGS.length; i++) {
+        var x = BUILDINGS[i];
         if (state.buildings[x.id] < x.costs.length) { next = x; break; }
       }
       state.selected = next ? next.id : null;
+      if (next) setTimeout(function () { scrollToBuilding(next.id); }, 420);
       paintPlots();
       renderBuildBar();
       save();
@@ -570,10 +603,30 @@
     var wrap = document.createElement('div');
     wrap.className = 'big-win';
     wrap.style.top = '34%';
-    wrap.innerHTML = '<b>حارة الونس اتملت 🎉</b>';
+    wrap.innerHTML = '<b>' + VILLAGE.name + ' اتملت 🎉</b>';
     el.plots.appendChild(wrap);
     ringBurst();
     toast('كل الستة مباني خلصت. الحارة بقت على حالها.');
+  }
+
+  /* ------------------------------- الشاشات ------------------------------ */
+  function openSpin() {
+    document.body.classList.add('mode-spin');
+    if (el.spinScreen) el.spinScreen.setAttribute('aria-hidden', 'false');
+    setTimeout(function () { try { el.spinBtn.focus({ preventScroll: true }); } catch (e) {} }, 340);
+  }
+  function closeSpin() {
+    document.body.classList.remove('mode-spin');
+    if (el.spinScreen) el.spinScreen.setAttribute('aria-hidden', 'true');
+  }
+
+  function scrollToBuilding(id) {
+    var node = plotEls[id];
+    if (!node || !el.villageScroll) return;
+    var box = node.getBoundingClientRect();
+    var frame = el.villageScroll.getBoundingClientRect();
+    var top = el.villageScroll.scrollTop + (box.top - frame.top) - 96;
+    el.villageScroll.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   }
 
   /* ------------------------------- الواجهة ------------------------------ */
@@ -585,6 +638,8 @@
 
   function init() {
     el.sheetNote.textContent = CFG.defaultsNotice;
+    if (el.villageName) el.villageName.textContent = VILLAGE.name;
+    if (!state.selected) { var first = currentBuilding(); state.selected = first ? first.id : null; }
     mountDecor();
     mountPlots();
     paintPlots();
@@ -602,6 +657,9 @@
 
     el.spinBtn.addEventListener('click', spin);
     el.buildBtn.addEventListener('click', build);
+    if (el.spinFab) el.spinFab.addEventListener('click', openSpin);
+    if (el.ssBack) el.ssBack.addEventListener('click', closeSpin);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSpin(); });
     el.helpBtn.addEventListener('click', openHelp);
     el.helpClose.addEventListener('click', closeHelp);
     el.helpSheet.addEventListener('click', function (e) { if (e.target === el.helpSheet) closeHelp(); });
@@ -615,7 +673,7 @@
     setIdleHint();
 
     // لو الحارة خلصت قبل كده
-    var all = CFG.village.buildings.every(function (b) { return state.buildings[b.id] >= b.costs.length; });
+    var all = BUILDINGS.every(function (b) { return state.buildings[b.id] >= b.costs.length; });
     if (all) el.villageCount.textContent = '6 / 6';
 
     // أول ما اللعبة تبقى جاهزة، شيل شاشة التحميل
@@ -630,6 +688,10 @@
     setSpins: function (v) { state.spins = v; save(); renderSpins(); },
     setStage: function (id, n) { state.buildings[id] = n; save(); paintPlots(); renderBuildBar(); },
     select: function (id) { state.selected = id; paintPlots(); renderBuildBar(); },
+    openSpin: openSpin,
+    closeSpin: closeSpin,
+    scrollTo: scrollToBuilding,
+    stageArt: function (id, n) { return ART.stage(id, n); },
     setReels: function (ids) { ids.forEach(function (id, i) { if (reels[i]) reels[i].showSymbol(id); }); },
     setHint: function (t, kind) {
       el.hint.textContent = t;

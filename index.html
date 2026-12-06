@@ -59,19 +59,28 @@
     <button class="icon-btn" id="helpBtn" aria-label="القواعد">؟</button>
   </header>
 
+  <!-- ======================== شاشة الحارة (الرئيسية) ======================== -->
   <main class="village" id="village">
-    <div class="village-sky"><img src="bakht-sky.jpg" alt=""></div>
-    <div class="village-haze"></div>
-    <div class="street"></div>
-    <div class="street-rays"></div>
-    <div class="street-pool"></div>
 
-    <div class="plots" id="plots"></div>
-    <div class="decor" id="decor"></div>
+    <div class="village-sky"><img src="bakht-sky.jpg" alt=""></div>
+
+    <div class="village-scroll" id="villageScroll">
+      <div class="village-track" id="villageTrack">
+        <div class="sky-gap" aria-hidden="true"></div>
+        <div class="street-wrap">
+          <div class="street" aria-hidden="true"></div>
+          <div class="street-rays" aria-hidden="true"></div>
+          <div class="street-pool" aria-hidden="true"></div>
+          <div class="plots" id="plots"></div>
+          <div class="decor" id="decor"></div>
+        </div>
+        <div class="track-tail" aria-hidden="true"></div>
+      </div>
+    </div>
 
     <div class="village-head">
       <div class="village-name">
-        <span class="vn-dot"></span>حارة الونس
+        <span class="vn-dot"></span><span id="villageName">حارة الونس</span>
       </div>
       <div class="village-progress">
         <span id="villageCount" dir="ltr">0 / 6</span>
@@ -79,37 +88,72 @@
       </div>
     </div>
 
-    <div class="build-bar" id="buildBar">
-      <div class="bb-text">
-        <span class="bb-name" id="bbName">كشك عم صابر</span>
-        <span class="bb-meta" id="bbMeta">مرحلة 1 من 5</span>
+    <div class="village-bottom">
+      <div class="build-bar" id="buildBar">
+        <div class="bb-text">
+          <span class="bb-name" id="bbName">كشك عم صابر</span>
+          <span class="bb-meta" id="bbMeta">مرحلة 1 من 5</span>
+        </div>
+        <button class="bb-btn" id="buildBtn">
+          <span class="bb-cost"><svg viewBox="0 0 24 24" class="bb-coin" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f7c74e" stroke="#8a5716" stroke-width="1.6"/></svg><b id="bbCost">400</b></span>
+          <span class="bb-word">ابنِ</span>
+        </button>
       </div>
-      <button class="bb-btn" id="buildBtn">
-        <span class="bb-cost"><svg viewBox="0 0 24 24" class="bb-coin" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f7c74e" stroke="#8a5716" stroke-width="1.6"/></svg><b id="bbCost">400</b></span>
-        <span class="bb-word">ابنِ</span>
+
+      <button class="spin-fab" id="spinFab">
+        <span class="sf-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 8.5 6" fill="none" stroke="#3a2200" stroke-width="2.4" stroke-linecap="round"/><path d="M20 3.5v5.5h-5.5" fill="none" stroke="#3a2200" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="sf-word">لف البخت</span>
+        <span class="sf-count" id="sfCount">20</span>
       </button>
     </div>
   </main>
 
-  <section class="cabinet" id="cabinet">
-    <div class="cab-head">
-      <span class="cab-title">لفة البخت</span>
-      <span class="cab-hint" id="hint">البخت بيحب اللي بيلف</span>
+  <!-- ============================ شاشة اللف ============================ -->
+  <section class="spin-screen" id="spinScreen" aria-hidden="true">
+
+    <div class="ss-bar">
+      <button class="ss-back" id="ssBack" aria-label="رجوع للحارة">← الحارة</button>
+      <div class="hud hud-ss">
+        <div class="chip chip-coins">
+          <svg class="chip-ic" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="#f7c74e" stroke="#8a5716" stroke-width="1.6"/>
+            <circle cx="12" cy="12" r="6.6" fill="none" stroke="#8a5716" stroke-width="1.2" opacity=".6"/>
+          </svg>
+          <span class="chip-val" id="coinValue2">15,000</span>
+        </div>
+        <div class="chip chip-spins">
+          <svg class="chip-ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 8.5 6" fill="none" stroke="#7fe3d3" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M20 3.5v5.5h-5.5" fill="none" stroke="#7fe3d3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="chip-val" id="spinValue2">20</span>
+          <span class="chip-timer" id="spinTimer2"></span>
+        </div>
+      </div>
     </div>
 
-    <div class="reels" id="reels">
-      <div class="reel"><div class="strip"></div></div>
-      <div class="reel"><div class="strip"></div></div>
-      <div class="reel"><div class="strip"></div></div>
-      <div class="payline" aria-hidden="true"><i></i><i></i></div>
-    </div>
+    <div class="cabinet" id="cabinet">
+      <div class="cab-head">
+        <span class="cab-title">لفة البخت</span>
+        <span class="cab-hint" id="hint">البخت بيحب اللي بيلف</span>
+      </div>
 
-    <div class="cab-foot">
-      <button class="spin-btn" id="spinBtn">
-        <span class="spin-ring"></span>
-        <span class="spin-word">لف</span>
-      </button>
-      <div class="win-slot" id="winSlot"></div>
+      <div class="reels" id="reels">
+        <div class="reel"><div class="strip"></div></div>
+        <div class="reel"><div class="strip"></div></div>
+        <div class="reel"><div class="strip"></div></div>
+        <div class="payline" aria-hidden="true"><i></i><i></i></div>
+      </div>
+
+      <div class="cab-foot">
+        <button class="spin-btn" id="spinBtn">
+          <span class="spin-ring"></span>
+          <span class="spin-word">لف</span>
+        </button>
+        <div class="win-slot" id="winSlot"></div>
+      </div>
     </div>
   </section>
 
@@ -133,6 +177,7 @@
 </div>
 
 <script src="config.js"></script>
+<script src="villages.js"></script>
 <script src="art.js"></script>
 <script src="game.js"></script>
 </body>

@@ -383,3 +383,161 @@ ART.windows = {
   cafe:   [[36, 66], [66, 64]],
   tower:  [[45, 54], [62, 68]]
 };
+
+/* ------------------------ مراحل البناء (٥ مراحل مختلفة) ------------------------ */
+/* ١ أرض فاضية وردم · ٢ قاعدة وسقالة · ٣ حيطة وباب · ٤ سقف وشبابيك منوّرة
+   ٥ المبنى الكامل (الرسمة الأصلية). كل مبنى ليه مقاساته وألوانه في plotSpec. */
+
+ART.plotSpec = {
+  koshk:  { x:30, y:60, w:80, h:86,  wall:'#dda862', shade:'#c68f4c', accent:'#1f6f68', trim:'#6b4223', roof:'awning', winW:15, door:{ x:53, y:104, w:34, h:42 } },
+  house:  { x:32, y:36, w:76, h:110, wall:'#e2b985', shade:'#cb9f68', accent:'#b98a55', trim:'#7d4a24', roof:'flat',   door:{ x:56, y:108, w:28, h:38 } },
+  bakery: { x:26, y:58, w:88, h:88,  wall:'#d9b184', shade:'#c3986a', accent:'#a5784a', trim:'#8c3f2c', roof:'gable',  door:{ x:58, y:96,  w:40, h:50 } },
+  mosque: { x:26, y:78, w:88, h:68,  wall:'#e8d5b0', shade:'#c3a97c', accent:'#2f8f7f', trim:'#1d6b5e', roof:'dome',   winH:16, door:{ x:55, y:106, w:30, h:40 } },
+  cafe:   { x:24, y:54, w:92, h:92,  wall:'#d7b07f', shade:'#bf9563', accent:'#3fa796', trim:'#8d5c33', roof:'awning', door:{ x:36, y:94,  w:30, h:50 } },
+  tower:  { x:42, y:60, w:56, h:86,  wall:'#d9b184', shade:'#c3986a', accent:'#8d5c33', trim:'#6b4223', roof:'tower',  door:{ x:60, y:110, w:20, h:36 } }
+};
+
+(function () {
+  var r1 = function (v) { return Math.round(v * 10) / 10; };
+
+  function shadow(w) {
+    return '<ellipse cx="70" cy="146" rx="' + r1(w * 0.56) + '" ry="7" fill="#000" opacity=".3"/>';
+  }
+
+  /* ١ — ردم ومخلفات بناء */
+  function rubble(s) {
+    var b = s.y + s.h, x = s.x, w = s.w;
+    return shadow(s.w) +
+      '<ellipse cx="70" cy="' + (b - 5) + '" rx="' + r1(w * 0.5) + '" ry="9" fill="#3a2b1e" opacity=".55"/>' +
+      '<path d="M' + (x + 3) + ' ' + (b - 5) + 'q' + r1(w * 0.2) + ' -20 ' + r1(w * 0.4) + ' 0z" fill="#6b5334"/>' +
+      '<path d="M' + (x + 3) + ' ' + (b - 5) + 'q' + r1(w * 0.2) + ' -20 ' + r1(w * 0.4) + ' 0" fill="none" stroke="#826844" stroke-width="1.4" opacity=".8"/>' +
+      '<g fill="#8a7a66">' +
+        '<rect x="' + (x + 8) + '" y="' + (b - 15) + '" width="18" height="11" rx="2"/>' +
+        '<rect x="' + (x + 29) + '" y="' + (b - 9) + '" width="13" height="7" rx="2" fill="#9b8b74"/>' +
+        '<rect x="' + (x + 24) + '" y="' + (b - 22) + '" width="11" height="8" rx="2" fill="#7a6a58" transform="rotate(-9 ' + (x + 29) + ' ' + (b - 18) + ')"/>' +
+        '<rect x="' + (x + w - 36) + '" y="' + (b - 13) + '" width="19" height="10" rx="2"/>' +
+        '<rect x="' + (x + w - 54) + '" y="' + (b - 7) + '" width="11" height="6" rx="2" fill="#6b5c4b"/>' +
+        '<rect x="' + (x + w - 21) + '" y="' + (b - 20) + '" width="10" height="10" rx="2" fill="#7a6a58" transform="rotate(12 ' + (x + w - 16) + ' ' + (b - 15) + ')"/>' +
+        '<rect x="' + r1(x + w * 0.44) + '" y="' + (b - 12) + '" width="12" height="7" rx="2" fill="#9b8b74"/>' +
+      '</g>' +
+      '<path d="M' + (x + 15) + ' ' + (b - 27) + 'l13 21" stroke="#b58a5c" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M' + (x + 2) + ' ' + (b - 12) + 'v-20M' + (x + w - 2) + ' ' + (b - 12) + 'v-18" stroke="#8a5f2c" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M' + (x + 2) + ' ' + (b - 31) + 'Q70 ' + (b - 18) + ' ' + (x + w - 2) + ' ' + (b - 29) + '" stroke="#c9a06a" stroke-width="1.6" fill="none" opacity=".65"/>' +
+      '<path d="M' + r1(x + w * 0.66) + ' ' + (b - 17) + 'h12l-2 10h-8z" fill="#7f8a93"/>';
+  }
+
+  /* ٢ — قاعدة وسقالة */
+  function foundation(s) {
+    var b = s.y + s.h, poles = '', i, px;
+    for (i = 0; i < 3; i++) {
+      px = s.x - 3 + i * ((s.w + 6) / 2);
+      poles += '<rect x="' + r1(px) + '" y="' + (s.y + 12) + '" width="3.5" height="' + (s.h - 12) + '" fill="#b58a5c"/>';
+    }
+    return shadow(s.w) +
+      '<rect x="' + (s.x - 7) + '" y="' + (b - 15) + '" width="' + (s.w + 14) + '" height="15" rx="3" fill="#8d8579"/>' +
+      '<rect x="' + (s.x - 7) + '" y="' + (b - 15) + '" width="' + (s.w + 14) + '" height="4" rx="2" fill="#a49a8b"/>' +
+      poles +
+      '<rect x="' + (s.x - 5) + '" y="' + (s.y + 28) + '" width="' + (s.w + 10) + '" height="4" rx="2" fill="#a5784a"/>' +
+      '<rect x="' + (s.x - 5) + '" y="' + (s.y + 60) + '" width="' + (s.w + 10) + '" height="4" rx="2" fill="#a5784a"/>' +
+      '<path d="M' + (s.x - 3) + ' ' + (s.y + 32) + 'l' + (s.w + 6) + ' ' + (s.h - 32) + '" stroke="#c9a06a" stroke-width="2" opacity=".5"/>' +
+      '<g fill="#c07a5a"><rect x="' + (s.x + s.w - 4) + '" y="' + (b - 27) + '" width="14" height="6" rx="1.5"/>' +
+      '<rect x="' + (s.x + s.w - 7) + '" y="' + (b - 21) + '" width="14" height="6" rx="1.5"/>' +
+      '<rect x="' + (s.x + s.w - 10) + '" y="' + (b - 15) + '" width="12" height="6" rx="1.5"/></g>' +
+      '<circle cx="' + (s.x + 8) + '" cy="' + (b - 20) + '" r="4.4" fill="#5f6a72"/>';
+  }
+
+  /* ٣ و٤ — حيطة وباب، وبعدين سقف وشبابيك منوّرة */
+  function roof(s) {
+    var x = s.x, y = s.y, w = s.w, mid = x + w / 2;
+    if (s.roof === 'flat') {
+      return '<rect x="' + (x - 4) + '" y="' + (y - 10) + '" width="' + (w + 8) + '" height="11" rx="2" fill="#b98a55"/>' +
+             '<rect x="' + (x - 4) + '" y="' + (y - 10) + '" width="' + (w + 8) + '" height="3" rx="1.5" fill="#d0a26b"/>' +
+             '<g fill="#c69a63">' +
+               '<rect x="' + (x + 4) + '" y="' + (y - 16) + '" width="18" height="7" rx="1.5"/>' +
+               '<rect x="' + (x + w - 22) + '" y="' + (y - 16) + '" width="18" height="7" rx="1.5"/>' +
+             '</g>';
+    }
+    if (s.roof === 'gable') {
+      return '<path d="M' + (x - 7) + ' ' + (y + 1) + 'L' + mid + ' ' + (y - 20) + 'L' + (x + w + 7) + ' ' + (y + 1) + 'Z" fill="#a5784a"/>' +
+             '<path d="M' + (x - 7) + ' ' + (y + 1) + 'L' + mid + ' ' + (y - 20) + 'L' + (x + w + 7) + ' ' + (y + 1) + '" fill="none" stroke="#8d5c33" stroke-width="2"/>';
+    }
+    if (s.roof === 'awning') {
+      return '<path d="M' + (x - 7) + ' ' + (y + 2) + 'h' + (w + 14) + 'l-7 16H' + (x - 1) + 'z" fill="' + s.accent + '"/>' +
+             '<path d="M' + (x + 6) + ' ' + (y + 2) + 'h11l-4 16h-11zM' + (x + 34) + ' ' + (y + 2) + 'h11l-3 16h-11zM' + (x + 62) + ' ' + (y + 2) + 'h11l-2 16h-11z" fill="#f7ecd8" opacity=".85"/>';
+    }
+    if (s.roof === 'dome') {
+      return '<path d="M' + (x + 4) + ' ' + (y + 2) + 'a' + r1(w / 2 - 4) + ' ' + r1(w / 2 - 6) + ' 0 0 1 ' + (w - 8) + ' 0z" fill="' + s.accent + '"/>' +
+             '<path d="M' + (x + 4) + ' ' + (y + 2) + 'a' + r1(w / 2 - 4) + ' ' + r1(w / 2 - 6) + ' 0 0 1 ' + (w - 8) + ' 0" fill="none" stroke="#1d6b5e" stroke-width="2"/>' +
+             '<path d="M' + mid + ' ' + (y - 22) + 'v6" stroke="#c9962f" stroke-width="2.2"/>' +
+             '<rect x="' + (x + w - 14) + '" y="' + (y - 26) + '" width="12" height="28" rx="2" fill="#e0c99c"/>' +
+             '<path d="M' + (x + w - 16) + ' ' + (y - 26) + 'h16l-2-8h-12z" fill="' + s.accent + '"/>';
+    }
+    /* tower */
+    return '<path d="M' + (x - 4) + ' ' + (y + 1) + 'h' + (w + 8) + 'l-7-13H' + (x + 3) + 'z" fill="#8d5c33"/>' +
+           '<rect x="' + (x + 6) + '" y="' + (y - 24) + '" width="' + (w - 12) + '" height="12" rx="3" fill="#b98a55"/>' +
+           '<path d="M' + (x + 10) + ' ' + (y - 24) + 'v-7h' + (w - 20) + 'v7z" fill="#6b4223"/>';
+  }
+
+  function walls(s, lit) {
+    var d = s.door, b = s.y + s.h;
+    var ww = s.winW || 20, wh = s.winH || 22;
+    var wy = Math.min(s.y + Math.max(7, (d.y - s.y) * 0.34), d.y - wh - 4);
+    var wx1 = s.x + 8, wx2 = s.x + s.w - 8 - ww;
+    var win = lit
+      ? '<g><circle cx="' + (wx1 + ww / 2) + '" cy="' + (wy + wh / 2) + '" r="17" fill="#ffb347" opacity=".22"/>' +
+        '<circle cx="' + (wx2 + ww / 2) + '" cy="' + (wy + wh / 2) + '" r="17" fill="#ffb347" opacity=".2"/>' +
+        '<rect x="' + wx1 + '" y="' + wy + '" width="' + ww + '" height="' + wh + '" rx="2" fill="#ffcf7a" stroke="#7a4a12" stroke-width="1.6"/>' +
+        '<rect x="' + wx2 + '" y="' + wy + '" width="' + ww + '" height="' + wh + '" rx="2" fill="#ffd88a" stroke="#7a4a12" stroke-width="1.6"/>' +
+        '<path d="M' + (wx1 + ww / 2) + ' ' + wy + 'v' + wh + 'M' + wx1 + ' ' + (wy + wh / 2) + 'h' + ww + 'M' + (wx2 + ww / 2) + ' ' + wy + 'v' + wh + 'M' + wx2 + ' ' + (wy + wh / 2) + 'h' + ww + '" stroke="#8a5a2f" stroke-width="1.4"/></g>'
+      : '<g fill="#241a14" stroke="#4a382a" stroke-width="1.6">' +
+        '<rect x="' + wx1 + '" y="' + wy + '" width="' + ww + '" height="' + wh + '" rx="2"/>' +
+        '<rect x="' + wx2 + '" y="' + wy + '" width="' + ww + '" height="' + wh + '" rx="2"/></g>' +
+        '<path d="M' + wx1 + ' ' + (wy + wh / 2) + 'h' + ww + 'M' + wx2 + ' ' + (wy + wh / 2) + 'h' + ww + '" stroke="#4a382a" stroke-width="1.2"/>';
+
+    return shadow(s.w) +
+      '<rect x="' + s.x + '" y="' + s.y + '" width="' + s.w + '" height="' + s.h + '" rx="3" fill="' + s.wall + '"/>' +
+      '<rect x="' + s.x + '" y="' + s.y + '" width="' + r1(s.w * 0.3) + '" height="' + s.h + '" fill="' + s.shade + '" opacity=".5"/>' +
+      win +
+      (lit ? '' : '<rect x="' + (d.x - 3) + '" y="' + (d.y - 6) + '" width="' + (d.w + 6) + '" height="6" rx="1.5" fill="' + s.shade + '"/>') +
+      '<rect x="' + d.x + '" y="' + d.y + '" width="' + d.w + '" height="' + d.h + '" fill="' + (lit ? s.trim : '#2a1e17') + '" stroke="' + (lit ? 'none' : '#4a382a') + '" stroke-width="1.4"/>' +
+      (lit ? '' : '<rect x="' + d.x + '" y="' + r1(d.y + d.h * 0.5) + '" width="' + d.w + '" height="' + r1(d.h * 0.5) + '" fill="#3d2b20" opacity=".9"/>' +
+        '<rect x="' + (d.x + 1) + '" y="' + d.y + '" width="2" height="' + d.h + '" fill="#6b5334" opacity=".55"/>') +
+      (lit ? '<circle cx="' + (d.x + d.w / 2) + '" cy="' + (d.y + d.h - 6) + '" r="16" fill="#ffb347" opacity=".18"/>' : '') +
+      (lit ? '' : '<path d="M' + (s.x + 6) + ' ' + (s.y + s.h - 6) + 'h' + (s.w - 12) + '" stroke="#8a7a66" stroke-width="1.6" opacity=".5"/>') +
+      (lit ? roof(s) : '<g fill="#9c7240">' +
+        '<rect x="' + (s.x + 2) + '" y="' + (s.y - 6) + '" width="7" height="7" rx="1"/>' +
+        '<rect x="' + r1(s.x + s.w * 0.32) + '" y="' + (s.y - 6) + '" width="7" height="7" rx="1"/>' +
+        '<rect x="' + r1(s.x + s.w * 0.62) + '" y="' + (s.y - 6) + '" width="7" height="7" rx="1"/>' +
+        '<rect x="' + (s.x + s.w - 9) + '" y="' + (s.y - 6) + '" width="7" height="7" rx="1"/></g>' +
+        '<rect x="' + (s.x - 2) + '" y="' + (s.y - 2) + '" width="' + (s.w + 4) + '" height="4" rx="1" fill="#b58a5c"/>') +
+      '<path d="M' + (s.x + s.w - 12) + ' ' + b + 'v-22M' + (s.x + s.w - 22) + ' ' + b + 'v-22M' + (s.x + s.w - 12) + ' ' + (b - 14) + 'h10M' + (s.x + s.w - 12) + ' ' + (b - 7) + 'h10" stroke="#a5784a" stroke-width="2"/>';
+  }
+
+  /* ٠ — الأرض فاضية قبل أي بناء */
+  function emptyPlot(s) {
+    var b = s.y + s.h, cx = 70;
+    return shadow(s.w) +
+      '<ellipse cx="' + cx + '" cy="' + (b - 6) + '" rx="' + r1(s.w * 0.5) + '" ry="11" fill="#4a3623" opacity=".55"/>' +
+      '<ellipse cx="' + cx + '" cy="' + (b - 8) + '" rx="' + r1(s.w * 0.34) + '" ry="7" fill="#5a4229" opacity=".5"/>' +
+      '<g fill="#6b5c4b">' +
+        '<circle cx="' + (s.x + 12) + '" cy="' + (b - 7) + '" r="2.6"/>' +
+        '<circle cx="' + (s.x + 22) + '" cy="' + (b - 4) + '" r="1.8" fill="#7d6d5a"/>' +
+        '<circle cx="' + (s.x + s.w - 16) + '" cy="' + (b - 8) + '" r="2.2"/>' +
+        '<circle cx="' + (s.x + s.w - 26) + '" cy="' + (b - 5) + '" r="1.6" fill="#8d7d69"/>' +
+      '</g>' +
+      '<path d="M' + (s.x + s.w * 0.5) + ' ' + (b - 4) + 'v-25" stroke="#8a5f2c" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M' + (s.x + s.w * 0.5) + ' ' + (b - 29) + 'h19v11h-19z" fill="#e8c07a"/>' +
+      '<path d="M' + (s.x + s.w * 0.5 + 3) + ' ' + (b - 26) + 'h13" stroke="#a07a45" stroke-width="1.4"/>';
+  }
+
+  ART.stage = function (id, stage) {
+    if (stage >= 5) return ART.buildings[id];
+    var s = ART.plotSpec[id];
+    if (!s) return ART.buildings[id];
+    var body = stage <= 0 ? emptyPlot(s)
+             : stage === 1 ? rubble(s)
+             : stage === 2 ? foundation(s)
+             : walls(s, stage >= 4);
+    return '<svg viewBox="0 0 140 150" aria-hidden="true">' + body + '</svg>';
+  };
+})();
